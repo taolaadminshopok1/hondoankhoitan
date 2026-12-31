@@ -10,6 +10,8 @@ import { createFlameFlickerMaterial } from '../engine/shaders/FlameFlickerShader
 import { createCrtStaticMaterial } from '../engine/shaders/CrtStaticShader';
 import { createSanityVignetteMaterial } from '../engine/shaders/SanityVignetteShader';
 import { HorrorVfxSystem } from '../engine/vfx/HorrorVfxSystem';
+import { HAUNT_CATALOG, type HauntEventId } from '../engine/gameplay/HauntDirector';
+import { horrorAudio } from '../engine/audio/HorrorAudioEngine';
 import { CheckIcon, CopyIcon } from '../ui/Icons';
 
 interface LabStageProps {
@@ -208,6 +210,42 @@ export const VfxLabScene: React.FC<VfxLabSceneProps> = ({ onNotify }) => {
               {sh.code} · {sh.budget}
             </div>
             <div className="list-item-name">{sh.nameVi}</div>
+          </button>
+        ))}
+
+        <div className="hud-label" style={{ padding: '14px 6px 4px', borderTop: '1px solid var(--border-subtle)', marginTop: 8 }}>
+          TEST 5 KỊCH BẢN HÙ (HAUNTS)
+        </div>
+        {HAUNT_CATALOG.map((h) => (
+          <button
+            key={h.id}
+            type="button"
+            className="list-item"
+            title={h.desc}
+            onClick={() => {
+              const id: HauntEventId = h.id;
+              if (!horrorAudio.isActive()) horrorAudio.start('ghost_hour');
+              if (id === 'mirror_apparition') {
+                setActiveId('spirit_dissolve'); setParamA(0.18); setParamB(0.85);
+                horrorAudio.playSubDrop(); horrorAudio.playSpatialWhisper();
+              } else if (id === 'corridor_flicker') {
+                setActiveId('spirit_dissolve'); setParamA(0.32); setParamB(0.5);
+                horrorAudio.playFlashlightClick(); horrorAudio.playSubDrop();
+              } else if (id === 'altar_blackout') {
+                setActiveId('incense_smoke'); setParamA(1.0); setParamB(0.95);
+                horrorAudio.playDoorSlam();
+              } else if (id === 'spatial_whisper') {
+                setActiveId('sanity_vignette'); setParamA(0.88); setParamB(0.92);
+                horrorAudio.playSpatialWhisper();
+              } else {
+                setActiveId('crt_static'); setParamA(1.0); setParamB(0.9);
+                horrorAudio.playBronzeBell(); horrorAudio.playSubDrop();
+              }
+              onNotify(`Test ${h.code}: ${h.nameVi} — ${h.desc}`);
+            }}
+          >
+            <div className="list-item-code">{h.code}</div>
+            <div className="list-item-name">{h.nameVi}</div>
           </button>
         ))}
       </aside>
