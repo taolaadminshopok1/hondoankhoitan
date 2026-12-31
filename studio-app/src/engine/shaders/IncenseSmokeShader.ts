@@ -1,8 +1,7 @@
 /**
- * Shader: IncenseSmokeShader
- * Role: VFX / GLSL Shader Engineer — Hồn Đoạn Khói Tàn
- * Pipeline: Three.js WebGL2 / Godot 4 Forward+ (spatial_vfx_incense_smoke.gdshader)
- * Budget: Low (4-octave procedural FBM, 0 texture reads, branchless)
+ * IncenseSmokeShader.ts (v2.0)
+ * Multi-layered soft FBM volumetric curling smoke with Fresnel edge fading so planes never show hard seams.
+ * Supports reverse-gravity cursed Giờ Dần mode where smoke curls downward tinted crimson.
  */
 import * as THREE from 'three';
 
@@ -12,24 +11,29 @@ const VERTEX_SHADER = /* glsl */ `
   uniform float uCurlStrength;
   varying vec2 vUv;
   varying float vHeight;
+  varying vec3 vNormalWorld;
+  varying vec3 vViewDir;
 
   void main() {
     vUv = uv;
     vHeight = uv.y;
     vec3 pos = position;
 
-    // Direction flips from rising (+1) to cursed sinking/curling (-1) in Giờ Dần
-    float swayAmp = uCurlStrength * pow(uv.y, 1.15);
+    float swayAmp = uCurlStrength * pow(uv.y, 1.12);
     float dirSign = mix(1.0, -1.0, smoothstep(0.35, 0.85, uReverseGravity));
-    pos.x += sin(uTime * 1.45 + uv.y * 5.2) * 0.16 * swayAmp * dirSign;
-    pos.x += cos(uTime * 2.15 + uv.y * 3.4) * 0.06 * swayAmp;
-    pos.z += cos(uTime * 1.25 + uv.y * 4.6) * 0.11 * swayAmp;
+    pos.x += sin(uTime * 1.38 + uv.y * 5.4) * 0.17 * swayAmp * dirSign;
+    pos.x += cos(uTime * 2.05 + uv.y * 3.1) * 0.065 * swayAmp;
+    pos.z += cos(uTime * 1.18 + uv.y * 4.8) * 0.12 * swayAmp;
 
-    // Subtle downward slump when the Khói Tàn curse bends incense back to floor
-    pos.y -= uReverseGravity * uv.y * uv.y * 0.34;
-    pos.x += uReverseGravity * sin(uv.y * 3.14159) * 0.22;
+    // Bend smoke back down toward damp floor under the Khói Tàn curse
+    pos.y -= uReverseGravity * uv.y * uv.y * 0.36;
+    pos.x += uReverseGravity * sin(uv.y * 3.14159) * 0.24;
 
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+    vec4 worldPos = modelMatrix * vec4(pos, 1.0);
+    vNormalWorld = normalize(mat3(modelMatrix) * normal);
+    vViewDir = normalize(cameraPosition - worldPos.xyz);
+
+    gl_Position = projectionMatrix * viewMatrix * worldPos;
   }
 `;
 
@@ -42,6 +46,8 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform vec3 uEmberTint;
   varying vec2 vUv;
   varying float vHeight;
+  varying vec3 vNormalWorld;
+  varying vec3 vViewDir;
 
   float hash21(vec2 p) {
     return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -61,43 +67,40 @@ const FRAGMENT_SHADER = /* glsl */ `
   float fbm(vec2 p) {
     float val = 0.0;
     float amp = 0.5;
+    val += amp * valueNoise(p); p *= 2.03; amp *= 0.5;
     val += amp * valueNoise(p); p *= 2.04; amp *= 0.5;
     val += amp * valueNoise(p); p *= 2.02; amp *= 0.5;
-    val += amp * valueNoise(p); p *= 2.03; amp *= 0.5;
     val += amp * valueNoise(p);
     return val;
   }
 
   void main() {
+    // Fresnel viewing-angle fade prevents exposed flat card silhouettes when orbiting
+    float facing = pow(abs(dot(normalize(vNormalWorld), normalize(vViewDir))), 1.15);
+
     float flowDir = mix(-1.0, 1.0, uReverseGravity);
-    vec2 warped = vec2(vUv.x * 3.2 - 1.6, vUv.y * 2.4 + uTime * uFlowSpeed * flowDir);
-    float curl = fbm(warped + vec2(0.0, uTime * 0.18));
-    vec2 p = warped + vec2((curl - 0.5) * 1.15, (curl - 0.5) * 0.35);
-    float density = fbm(p);
+    vec2 warpedA = vec2(vUv.x * 3.0 - 1.5, vUv.y * 2.2 + uTime * uFlowSpeed * flowDir);
+    float curlA = fbm(warpedA + vec2(0.0, uTime * 0.16));
+    vec2 pA = warpedA + vec2((curlA - 0.5) * 1.25, (curlA - 0.5) * 0.42);
+    float layerA = fbm(pA);
 
-    float wisp = smoothstep(0.24, 0.78, density);
-    float radial = 1.0 - smoothstep(0.05, 0.48, abs(vUv.x - 0.5) + (curl - 0.5) * 0.12);
-    float fadeBottom = smoothstep(0.0, 0.14, vHeight);
-    float fadeTop = smoothstep(1.0, 0.16, vHeight);
+    vec2 warpedB = vec2(vUv.x * 4.4 - 2.2, vUv.y * 3.1 + uTime * uFlowSpeed * 1.32 * flowDir);
+    float layerB = fbm(warpedB + vec2(0.65, -curlA * 0.85));
 
-    float alpha = clamp(wisp * radial * fadeBottom * fadeTop * uOpacity, 0.0, 0.88);
-    float crimsonMix = uReverseGravity * smoothstep(0.32, 0.85, density) * 0.65;
-    crimsonMix += smoothstep(0.26, 0.0, vHeight) * 0.32;
-    vec3 col = mix(uSmokeColor, uEmberTint, clamp(crimsonMix, 0.0, 0.85));
+    float density = layerA * 0.64 + layerB * 0.36;
+    float wisp = smoothstep(0.26, 0.82, density);
+    float radial = 1.0 - smoothstep(0.04, 0.46, abs(vUv.x - 0.5) + (curlA - 0.5) * 0.11);
+    float fadeBottom = smoothstep(0.0, 0.16, vHeight);
+    float fadeTop = smoothstep(1.0, 0.18, vHeight);
+
+    float alpha = clamp(wisp * radial * fadeBottom * fadeTop * mix(0.25, 1.0, facing) * uOpacity, 0.0, 0.88);
+    float crimsonMix = uReverseGravity * smoothstep(0.30, 0.82, density) * 0.68;
+    crimsonMix += smoothstep(0.24, 0.0, vHeight) * 0.36;
+    vec3 col = mix(uSmokeColor, uEmberTint, clamp(crimsonMix, 0.0, 0.88));
 
     gl_FragColor = vec4(col, alpha);
   }
 `;
-
-export interface IncenseSmokeUniforms {
-  uTime: { value: number };
-  uFlowSpeed: { value: number };
-  uReverseGravity: { value: number };
-  uCurlStrength: { value: number };
-  uOpacity: { value: number };
-  uSmokeColor: { value: THREE.Color };
-  uEmberTint: { value: THREE.Color };
-}
 
 export function createIncenseSmokeMaterial(overrides?: Partial<{
   flowSpeed: number;
@@ -111,9 +114,9 @@ export function createIncenseSmokeMaterial(overrides?: Partial<{
       uTime: { value: 0 },
       uFlowSpeed: { value: overrides?.flowSpeed ?? 0.62 },
       uReverseGravity: { value: overrides?.reverseGravity ?? 0.0 },
-      uCurlStrength: { value: overrides?.curlStrength ?? 0.72 },
-      uOpacity: { value: overrides?.opacity ?? 0.72 },
-      uSmokeColor: { value: new THREE.Color('#D9D2C5') },
+      uCurlStrength: { value: overrides?.curlStrength ?? 0.78 },
+      uOpacity: { value: overrides?.opacity ?? 0.78 },
+      uSmokeColor: { value: new THREE.Color('#DDD6C8') },
       uEmberTint: { value: new THREE.Color('#DC2626') },
     },
     vertexShader: VERTEX_SHADER,

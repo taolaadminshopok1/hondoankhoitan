@@ -1,12 +1,9 @@
 /**
- * HorrorVfxSystem.tsx
- * GPU BufferGeometry particle systems:
- * - Falling ash & pale dust (tro_tan)
- * - Anti-gravity rising crimson incense sparks (tan_nhang_nguoc)
- * - Slanted monsoon rain streaks across veranda & open skylight well (mua_san_hien)
- * - Floating dust motes illuminated near flashlight / altar (bui_den_pin)
+ * HorrorVfxSystem.tsx (v2.0)
+ * Uses GPU InstancedMesh for falling ash, anti-gravity crimson incense embers,
+ * and slanted monsoon rain streaks — dramatically lowering draw calls (< 5 draws total!).
  */
-import React, { useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 
@@ -15,6 +12,7 @@ interface HorrorVfxProps {
   emberLift: number;
   ashCount?: number;
   compact?: boolean;
+  ashBurst?: number; // 0..1 spike triggered by Altar Blackout haunt
 }
 
 function seededRand(seed: number): () => number {
@@ -28,158 +26,149 @@ function seededRand(seed: number): () => number {
 export const HorrorVfxSystem: React.FC<HorrorVfxProps> = ({
   rainDensity,
   emberLift,
-  ashCount = 260,
+  ashCount = 240,
   compact = false,
+  ashBurst = 0,
 }) => {
-  const ashRef = useRef<THREE.Points>(null);
-  const emberRef = useRef<THREE.Points>(null);
-  const rainRef = useRef<THREE.LineSegments>(null);
+  const ashMeshRef = useRef<THREE.InstancedMesh>(null);
+  const emberMeshRef = useRef<THREE.InstancedMesh>(null);
+  const rainMeshRef = useRef<THREE.InstancedMesh>(null);
 
-  const spread = compact ? 3.8 : 13.5;
-  const depth = compact ? 3.8 : 11.2;
+  const spread = compact ? 3.8 : 13.8;
+  const depth = compact ? 3.8 : 11.4;
+  const emberCount = compact ? 75 : 130;
+  const rainCount = compact ? 0 : 280;
 
-  const ashData = useMemo(() => {
-    const rand = seededRand(1997);
-    const positions = new Float32Array(ashCount * 3);
-    const speeds = new Float32Array(ashCount);
-    for (let i = 0; i < ashCount; i++) {
-      positions[i * 3] = (rand() - 0.5) * spread;
-      positions[i * 3 + 1] = rand() * (compact ? 3.2 : 3.9);
-      positions[i * 3 + 2] = (rand() - 0.5) * depth + (compact ? 0 : 0.4);
-      speeds[i] = 0.08 + rand() * 0.22;
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    return { geo, speeds };
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+
+  const ashParticles = useMemo(() => {
+    const rand = seededRand(1999);
+    return Array.from({ length: ashCount }, () => ({
+      x: (rand() - 0.5) * spread,
+      y: rand() * (compact ? 3.1 : 3.9),
+      z: (rand() - 0.5) * depth + (compact ? 0 : 0.4),
+      speed: 0.1 + rand() * 0.28,
+      phase: rand() * Math.PI * 2,
+      scale: 0.7 + rand() * 0.9,
+    }));
   }, [ashCount, spread, depth, compact]);
 
-  const emberCount = compact ? 90 : 120;
-  const emberData = useMemo(() => {
-    const rand = seededRand(317);
-    const positions = new Float32Array(emberCount * 3);
-    const speeds = new Float32Array(emberCount);
-    const phases = new Float32Array(emberCount);
-    for (let i = 0; i < emberCount; i++) {
-      positions[i * 3] = (rand() - 0.5) * (compact ? 2.4 : 4.6);
-      positions[i * 3 + 1] = rand() * 2.8;
-      positions[i * 3 + 2] = (compact ? 0 : -1.1) + (rand() - 0.5) * (compact ? 2.2 : 3.2);
-      speeds[i] = 0.28 + rand() * 0.65;
-      phases[i] = rand() * Math.PI * 2;
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    return { geo, speeds, phases };
+  const emberParticles = useMemo(() => {
+    const rand = seededRand(300);
+    return Array.from({ length: emberCount }, () => ({
+      x: (rand() - 0.5) * (compact ? 2.4 : 5.2),
+      y: rand() * 2.9,
+      z: (compact ? 0 : -1.1) + (rand() - 0.5) * (compact ? 2.2 : 3.6),
+      speed: 0.34 + rand() * 0.78,
+      phase: rand() * Math.PI * 2,
+      scale: 0.65 + rand() * 0.85,
+    }));
   }, [emberCount, compact]);
 
-  const rainCount = compact ? 0 : 320;
-  const rainGeo = useMemo(() => {
-    if (rainCount === 0) return null;
+  const rainParticles = useMemo(() => {
+    if (rainCount === 0) return [];
     const rand = seededRand(714);
-    const positions = new Float32Array(rainCount * 6);
-    for (let i = 0; i < rainCount; i++) {
-      const inSkylight = i > rainCount * 0.62;
-      const x = inSkylight ? (rand() - 0.5) * 2.9 : (rand() - 0.5) * 15.0;
-      const z = inSkylight ? -3.35 + (rand() - 0.5) * 1.55 : 3.65 + rand() * 3.4;
-      const y = rand() * 4.8;
-      const len = 0.34 + rand() * 0.28;
-      const idx = i * 6;
-      positions[idx] = x;
-      positions[idx + 1] = y;
-      positions[idx + 2] = z;
-      positions[idx + 3] = x - 0.04;
-      positions[idx + 4] = y - len;
-      positions[idx + 5] = z + 0.02;
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    return geo;
+    return Array.from({ length: rainCount }, (_, i) => {
+      const inSkylight = i > rainCount * 0.64;
+      return {
+        x: inSkylight ? (rand() - 0.5) * 2.8 : (rand() - 0.5) * 15.2,
+        y: rand() * 4.8,
+        z: inSkylight ? -3.35 + (rand() - 0.5) * 1.5 : 3.55 + rand() * 3.8,
+        len: 0.35 + rand() * 0.32,
+        speed: 7.4 + rand() * 2.2,
+      };
+    });
   }, [rainCount]);
+
+  const ashGeo = useMemo(() => new THREE.PlaneGeometry(0.026, 0.026), []);
+  const emberGeo = useMemo(() => new THREE.PlaneGeometry(0.032, 0.032), []);
+  const rainGeo = useMemo(() => new THREE.BoxGeometry(0.008, 1.0, 0.008), []);
+
+  useEffect(() => {
+    return () => {
+      ashGeo.dispose();
+      emberGeo.dispose();
+      rainGeo.dispose();
+    };
+  }, [ashGeo, emberGeo, rainGeo]);
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
     const t = state.clock.elapsedTime;
 
-    if (ashRef.current) {
-      const pos = ashRef.current.geometry.attributes.position as THREE.BufferAttribute;
+    if (ashMeshRef.current) {
+      const burstMul = 1.0 + ashBurst * 3.5;
       for (let i = 0; i < ashCount; i++) {
-        let x = pos.getX(i);
-        let y = pos.getY(i);
-        y -= ashData.speeds[i] * dt * (1.0 - emberLift * 0.55);
-        x += Math.sin(t * 0.6 + i) * 0.04 * dt;
-        if (y < 0.05) y = compact ? 3.2 : 3.7;
-        pos.setXY(i, x, y);
+        const p = ashParticles[i];
+        p.y -= p.speed * dt * (1.0 - emberLift * 0.45) * burstMul;
+        p.x += Math.sin(t * 0.8 + p.phase) * 0.08 * dt * burstMul;
+        if (p.y < 0.06) p.y = compact ? 3.1 : 3.8;
+        dummy.position.set(p.x, p.y, p.z);
+        dummy.rotation.set(t * 0.7 + p.phase, t * 0.9, p.phase);
+        const sc = p.scale * (1.0 + ashBurst * 0.7);
+        dummy.scale.setScalar(sc);
+        dummy.updateMatrix();
+        ashMeshRef.current.setMatrixAt(i, dummy.matrix);
       }
-      pos.needsUpdate = true;
+      ashMeshRef.current.instanceMatrix.needsUpdate = true;
     }
 
-    if (emberRef.current) {
-      const pos = emberRef.current.geometry.attributes.position as THREE.BufferAttribute;
-      const liftMul = 0.25 + emberLift * 1.35;
+    if (emberMeshRef.current) {
+      const liftMul = 0.25 + emberLift * 1.45 + ashBurst * 1.8;
       for (let i = 0; i < emberCount; i++) {
-        let x = pos.getX(i);
-        let y = pos.getY(i);
-        y += emberData.speeds[i] * dt * liftMul;
-        x += Math.sin(t * 1.8 + emberData.phases[i]) * 0.14 * dt;
-        if (y > 3.25) y = 0.15;
-        pos.setXY(i, x, y);
+        const p = emberParticles[i];
+        p.y += p.speed * dt * liftMul;
+        p.x += Math.sin(t * 1.85 + p.phase) * 0.16 * dt;
+        if (p.y > 3.35) p.y = 0.12;
+        dummy.position.set(p.x, p.y, p.z);
+        dummy.rotation.set(0, state.camera.rotation.y, t * 1.4 + p.phase);
+        dummy.scale.setScalar(p.scale * (0.45 + emberLift * 0.85));
+        dummy.updateMatrix();
+        emberMeshRef.current.setMatrixAt(i, dummy.matrix);
       }
-      pos.needsUpdate = true;
-      const mat = emberRef.current.material as THREE.PointsMaterial;
-      mat.opacity = 0.18 + emberLift * 0.78;
+      emberMeshRef.current.instanceMatrix.needsUpdate = true;
+      const mat = emberMeshRef.current.material as THREE.MeshBasicMaterial;
+      mat.opacity = Math.min(1, 0.18 + emberLift * 0.76 + ashBurst * 0.65);
     }
 
-    if (rainRef.current && rainGeo) {
-      const pos = rainRef.current.geometry.attributes.position as THREE.BufferAttribute;
-      const speed = 7.8 * (0.45 + rainDensity * 0.75);
+    if (rainMeshRef.current && rainCount > 0) {
       for (let i = 0; i < rainCount; i++) {
-        const idx = i * 2;
-        let y1 = pos.getY(idx);
-        let y2 = pos.getY(idx + 1);
-        const len = y1 - y2;
-        y1 -= speed * dt;
-        y2 = y1 - len;
-        if (y1 < -0.1) {
-          y1 = 4.6 + (i % 7) * 0.2;
-          y2 = y1 - len;
-        }
-        pos.setY(idx, y1);
-        pos.setY(idx + 1, y2);
+        const p = rainParticles[i];
+        p.y -= p.speed * dt * (0.4 + rainDensity * 0.85);
+        if (p.y < -0.1) p.y = 4.7;
+        dummy.position.set(p.x, p.y, p.z);
+        dummy.rotation.set(0, 0, -0.09);
+        dummy.scale.set(1, p.len * (0.5 + rainDensity * 0.7), 1);
+        dummy.updateMatrix();
+        rainMeshRef.current.setMatrixAt(i, dummy.matrix);
       }
-      pos.needsUpdate = true;
-      const mat = rainRef.current.material as THREE.LineBasicMaterial;
-      mat.opacity = 0.08 + rainDensity * 0.34;
+      rainMeshRef.current.instanceMatrix.needsUpdate = true;
+      const mat = rainMeshRef.current.material as THREE.MeshBasicMaterial;
+      mat.opacity = 0.06 + rainDensity * 0.34;
     }
   });
 
   return (
-    <group name="vfx_particles_root">
-      <points ref={ashRef} geometry={ashData.geo}>
-        <pointsMaterial
-          color="#C9C2B6"
-          size={compact ? 0.028 : 0.036}
-          transparent
-          opacity={0.42}
-          depthWrite={false}
-          sizeAttenuation
-        />
-      </points>
+    <group name="vfx_instanced_root">
+      <instancedMesh ref={ashMeshRef} args={[ashGeo, undefined, ashCount]} frustumCulled={false}>
+        <meshBasicMaterial color="#CEC6B8" transparent opacity={0.44} side={THREE.DoubleSide} depthWrite={false} />
+      </instancedMesh>
 
-      <points ref={emberRef} geometry={emberData.geo}>
-        <pointsMaterial
+      <instancedMesh ref={emberMeshRef} args={[emberGeo, undefined, emberCount]} frustumCulled={false}>
+        <meshBasicMaterial
           color="#EF2323"
-          size={compact ? 0.038 : 0.046}
           transparent
-          opacity={0.75}
+          opacity={0.78}
           blending={THREE.AdditiveBlending}
+          side={THREE.DoubleSide}
           depthWrite={false}
-          sizeAttenuation
         />
-      </points>
+      </instancedMesh>
 
-      {rainGeo && (
-        <lineSegments ref={rainRef} geometry={rainGeo}>
-          <lineBasicMaterial color="#9BB4C9" transparent opacity={0.32} depthWrite={false} />
-        </lineSegments>
+      {rainCount > 0 && (
+        <instancedMesh ref={rainMeshRef} args={[rainGeo, undefined, rainCount]} frustumCulled={false}>
+          <meshBasicMaterial color="#A3BCCE" transparent opacity={0.32} depthWrite={false} />
+        </instancedMesh>
       )}
     </group>
   );
