@@ -25,15 +25,17 @@ function cloneAndSanitizeForGLB(source: THREE.Object3D): THREE.Object3D {
         const isFlame = mat.name.includes('flame');
         const isSpirit = mat.name.includes('spirit');
         const isRain = mat.name.includes('rain');
+        const isShaft = mat.name.includes('shaft');
         child.material = new THREE.MeshStandardMaterial({
           name: `${mat.name}_godot_placeholder`,
-          color: isFlame ? '#D97706' : isSpirit ? '#1A1214' : isRain ? '#415A77' : '#C8C2B8',
-          emissive: isFlame ? '#EA580C' : isSpirit ? '#DC2626' : '#000000',
-          emissiveIntensity: isFlame ? 2.0 : isSpirit ? 0.65 : 0.0,
+          color: isFlame ? '#D97706' : isSpirit ? '#1A1214' : isRain ? '#415A77' : isShaft ? '#84A7C7' : '#C8C2B8',
+          emissive: isFlame ? '#EA580C' : isSpirit ? '#DC2626' : isShaft ? '#6F92B2' : '#000000',
+          emissiveIntensity: isFlame ? 2.0 : isSpirit ? 0.65 : isShaft ? 0.45 : 0.0,
           roughness: isRain ? 0.14 : 0.85,
           metalness: 0.0,
-          transparent: isSmoke || isFlame || isRain,
-          opacity: isSmoke ? 0.45 : isRain ? 0.35 : 0.9,
+          transparent: isSmoke || isFlame || isRain || isShaft,
+          depthWrite: !(isSmoke || isFlame || isRain || isShaft),
+          opacity: isShaft ? 0.14 : isSmoke ? 0.45 : isRain ? 0.35 : 0.9,
         });
       }
     }
