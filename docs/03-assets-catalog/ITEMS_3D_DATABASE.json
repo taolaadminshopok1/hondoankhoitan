@@ -1,0 +1,289 @@
+{
+  "schema_version": "1.0.0",
+  "project_code": "hdkt_1997",
+  "coordinate_system": "y_up_meters_godot4",
+  "naming_convention": "snake_case",
+  "total_items": 14,
+  "items": [
+    {
+      "id": "bat_huong_co",
+      "name_vi": "Bát Hương Đồng Cổ",
+      "name_en": "Antique Bronze Incense Burner",
+      "category": "ritual",
+      "zone_id": "zone_altar",
+      "era_year": 1962,
+      "canon_level": "Established",
+      "dimensions_m": { "width": 0.28, "height": 0.34, "depth": 0.26 },
+      "pbr_specs": {
+        "primary_material": "dong_gi",
+        "metalness": 0.86,
+        "roughness": 0.44,
+        "secondary_material": "tro_nhang_xam",
+        "emissive_hex": "#DC2626"
+      },
+      "lore_summary": "Đặt chính giữa án gian thờ họ Trần. Ba nén nhang đen cắm bên trong chưa bao giờ tàn hết từ đêm 14 tháng 7 năm Đinh Sửu.",
+      "story_clue": "Khi đứng gần ở Giờ Dần, tro nhang vẫn tỏa nhiệt như vừa có bàn tay ai ấn nén mới xuống.",
+      "godot_import_notes": "Scale 1.0, pivot đáy giữa (0, 0, 0). Thay placeholder đầu nhang bằng GPUParticles3D khói cuộn ngược."
+    },
+    {
+      "id": "den_dau_thuy_tinh",
+      "name_vi": "Đèn Dầu Thủy Tinh 1990s",
+      "name_en": "1990s Glass Kerosene Lamp",
+      "category": "lighting",
+      "zone_id": "zone_bedroom",
+      "era_year": 1991,
+      "canon_level": "Established",
+      "dimensions_m": { "width": 0.14, "height": 0.36, "depth": 0.14 },
+      "pbr_specs": {
+        "primary_material": "dong_gi",
+        "metalness": 0.82,
+        "roughness": 0.38,
+        "secondary_material": "thuy_tinh_am_khoi",
+        "emissive_hex": "#D97706"
+      },
+      "lore_summary": "Chiếc đèn hột vịt thông phong đặt cạnh giường Bà Tư. Lớp bóng kính ám khói đen một bên vì gió lùa từ khe cửa bức bàn.",
+      "story_clue": "Lượng dầu bên trong không vơi đi dù ngọn lửa vẫn cháy suốt những đêm mất điện.",
+      "godot_import_notes": "Tách mesh `glass_chimney` dùng StandardMaterial3D Transparency=Alpha (roughness 0.14). Gắn OmniLight3D tại `flame_anchor`."
+    },
+    {
+      "id": "di_anh_rach",
+      "name_vi": "Di Ảnh Bà Tư Bị Rách",
+      "name_en": "Torn Ancestral Portrait Frame",
+      "category": "memory",
+      "zone_id": "zone_altar",
+      "era_year": 1998,
+      "canon_level": "Established",
+      "dimensions_m": { "width": 0.34, "height": 0.44, "depth": 0.05 },
+      "pbr_specs": {
+        "primary_material": "go_lim",
+        "metalness": 0.0,
+        "roughness": 0.78,
+        "secondary_material": "giay_do_sepia",
+        "emissive_hex": "#000000"
+      },
+      "lore_summary": "Khung ảnh gỗ trắc sẫm bị rạch đúng đôi mắt theo đường chéo sắc lẹm. Mặt kính còn dính vệt sáp nến đông cứng.",
+      "story_clue": "Vết rạch đi từ trong ra ngoài — chính Bà Tư không muốn nhìn thấy ai quỳ trước bàn thờ.",
+      "godot_import_notes": "Đảm bảo texture di ảnh nhúng trong GLB; dùng mặt kính phụ roughness 0.12 để bắt phản sáng đèn pin."
+    },
+    {
+      "id": "bua_giay_do",
+      "name_vi": "Bùa Trấn Hồn Giấy Dó",
+      "name_en": "Do Paper Sealing Talisman",
+      "category": "ritual",
+      "zone_id": "zone_altar",
+      "era_year": 1997,
+      "canon_level": "Established",
+      "dimensions_m": { "width": 0.12, "height": 0.30, "depth": 0.01 },
+      "pbr_specs": {
+        "primary_material": "giay_do",
+        "metalness": 0.0,
+        "roughness": 0.94,
+        "secondary_material": "chu_sa_crimson",
+        "emissive_hex": "#7F1D1D"
+      },
+      "lore_summary": "Lá bùa vàng viết bằng mực chu sa pha tro bài vị. Chữ bùa vẽ sai nét khóa khiến khói hương bị bẫy ngay trong nhà.",
+      "story_clue": "Mặt sau có vết gấp đôi đúng bằng khổ phong thư gửi cho Minh Khang năm 2002.",
+      "godot_import_notes": "Vật liệu Double-Sided (`cull_mode = CULL_DISABLED`). Phù hợp gắn Physics/Cloth lay nhẹ."
+    },
+    {
+      "id": "chia_khoa_dong_gi",
+      "name_vi": "Chìa Khóa Đồng Gỉ",
+      "name_en": "Tarnished Bronze Skeleton Key",
+      "category": "key_item",
+      "zone_id": "zone_veranda",
+      "era_year": 1978,
+      "canon_level": "Established",
+      "dimensions_m": { "width": 0.06, "height": 0.14, "depth": 0.018 },
+      "pbr_specs": {
+        "primary_material": "dong_gi",
+        "metalness": 0.88,
+        "roughness": 0.56,
+        "secondary_material": "ri_xanh_patina",
+        "emissive_hex": "#000000"
+      },
+      "lore_summary": "Chiếc chìa khóa duy nhất nằm trong lá thư nặc danh. Vừa vặn với ổ khóa rương sắt trong Hành Lang Gương.",
+      "story_clue": "Trên khoen chìa còn khắc hai chữ nhỏ đã mòn: 'BẾP'.",
+      "godot_import_notes": "Dùng collision box đơn giản hóa khi làm vật phẩm cầm tay FPS Inspect."
+    },
+    {
+      "id": "cassette_khoc_dem",
+      "name_vi": "Băng Cassette Khóc Đêm 1997",
+      "name_en": "C-60 Cassette Tape 1997",
+      "category": "evidence",
+      "zone_id": "zone_mirror_hall",
+      "era_year": 1997,
+      "canon_level": "Established",
+      "dimensions_m": { "width": 0.105, "height": 0.068, "depth": 0.014 },
+      "pbr_specs": {
+        "primary_material": "nhua_den_mo",
+        "metalness": 0.08,
+        "roughness": 0.42,
+        "secondary_material": "giay_nhan_1997",
+        "emissive_hex": "#000000"
+      },
+      "lore_summary": "Cuộn băng từ C-60 vỏ đen bán mờ với hai trục cuốn còn vướng băng rối. Nhãn ghi dòng chữ run rẩy ngày 14/7 âm lịch.",
+      "story_clue": "Ghi lại tiếng mưa bão trên mái ngói, tiếng chốt cửa sập và lời cầu cứu nghẹn của Bà Tư.",
+      "godot_import_notes": "Pivot tâm hình học để xoay tròn khi inspect; trục `spool_left`/`spool_right` đặt tên riêng để quay animation."
+    },
+    {
+      "id": "bup_be_vai_be_an",
+      "name_vi": "Búp Bê Vải Của Bé An",
+      "name_en": "Be An's Stitched Rag Doll",
+      "category": "memory",
+      "zone_id": "zone_bedroom",
+      "era_year": 1996,
+      "canon_level": "Established",
+      "dimensions_m": { "width": 0.20, "height": 0.34, "depth": 0.11 },
+      "pbr_specs": {
+        "primary_material": "vai_tho_bac",
+        "metalness": 0.0,
+        "roughness": 0.96,
+        "secondary_material": "chi_do_khau",
+        "emissive_hex": "#000000"
+      },
+      "lore_summary": "Búp bê khâu tay bằng vải áo cũ của bà, mất một chiếc cúc mắt bên trái. Cổ tay phải quấn chặt sợi chỉ đỏ trấn vía.",
+      "story_clue": "Mặt sau vạt áo còn vệt ẩm màu tro đen lấy từ lò bếp củi.",
+      "godot_import_notes": "Gợi ý gắn Shader vải subsurface nhẹ (Subsurface Scattering = 0.2) trong Godot 4 Forward+."
+    },
+    {
+      "id": "bat_com_cung_cung",
+      "name_vi": "Bát Cơm Cúng Cắm Đũa Đứng",
+      "name_en": "Offering Rice Bowl with Upright Chopsticks",
+      "category": "ritual",
+      "zone_id": "zone_kitchen_skylight",
+      "era_year": 1997,
+      "canon_level": "Established",
+      "dimensions_m": { "width": 0.15, "height": 0.24, "depth": 0.15 },
+      "pbr_specs": {
+        "primary_material": "su_cu_men_ran",
+        "metalness": 0.02,
+        "roughness": 0.32,
+        "secondary_material": "go_tre_moc",
+        "emissive_hex": "#000000"
+      },
+      "lore_summary": "Chiếc bát sứ hoa xanh sứt miệng đặt giữa bàn bếp lạnh lẽo. Hai chiếc đũa tre cắm thẳng đứng — đại kỵ dân gian Việt Nam.",
+      "story_clue": "Bề mặt cơm trắng khô nứt như đã chờ người trở về suốt năm năm ròng.",
+      "godot_import_notes": "Bật Generate Mipmaps cho hoa văn sứ; đôi đũa tách mesh riêng để kích hoạt sự kiện rơi trong Act II."
+    },
+    {
+      "id": "so_gia_pha_chay_xem",
+      "name_vi": "Sổ Gia Phả Cháy Xém",
+      "name_en": "Charred Family Genealogy Ledger",
+      "category": "evidence",
+      "zone_id": "zone_mirror_hall",
+      "era_year": 1954,
+      "canon_level": "Established",
+      "dimensions_m": { "width": 0.22, "height": 0.045, "depth": 0.30 },
+      "pbr_specs": {
+        "primary_material": "giay_do",
+        "metalness": 0.0,
+        "roughness": 0.92,
+        "secondary_material": "tro_chay_den",
+        "emissive_hex": "#3B0A0A"
+      },
+      "lore_summary": "Cuốn sổ khâu chỉ gáy bìa đỏ bạc màu ghi tên bốn đời họ Trần. Hai trang cuối bị đốt mất phần người làm chứng.",
+      "story_clue": "Ở mép giấy cháy xém vẫn đọc rõ hàng mực nhỏ: 'Cửa chốt từ bên ngoài'.",
+      "godot_import_notes": "Roughness cao ở vùng tro đen, dùng Decal hoặc Alpha Cutout nếu muốn mở rộng animation lật trang."
+    },
+    {
+      "id": "guong_dong_bat_quai",
+      "name_vi": "Gương Đồng Bát Quái Nứt",
+      "name_en": "Cracked Ba Gua Bronze Mirror",
+      "category": "ritual",
+      "zone_id": "zone_mirror_hall",
+      "era_year": 1983,
+      "canon_level": "Established",
+      "dimensions_m": { "width": 0.26, "height": 0.38, "depth": 0.03 },
+      "pbr_specs": {
+        "primary_material": "dong_gi",
+        "metalness": 0.9,
+        "roughness": 0.42,
+        "secondary_material": "mat_guong_xam",
+        "emissive_hex": "#000000"
+      },
+      "lore_summary": "Gương bát quái tám cạnh treo cuối Hành Lang Gương, mặt kính chia ba vết nứt hội tụ về đúng tâm.",
+      "story_clue": "Khi đứng đối diện lúc Giờ Dần, bóng trong gương không giơ đèn pin giống người chơi.",
+      "godot_import_notes": "Trong Godot 4, gán ReflectionProbe hoặc Planar Reflection Viewport cho mesh `mirror_glass`."
+    },
+    {
+      "id": "dong_ho_qua_lac",
+      "name_vi": "Đồng Hồ Quả Lắc Dừng 03:17",
+      "name_en": "Stopped 03:17 Pendulum Wall Clock",
+      "category": "prop",
+      "zone_id": "zone_altar",
+      "era_year": 1974,
+      "canon_level": "Established",
+      "dimensions_m": { "width": 0.32, "height": 0.72, "depth": 0.16 },
+      "pbr_specs": {
+        "primary_material": "go_lim",
+        "metalness": 0.0,
+        "roughness": 0.74,
+        "secondary_material": "dong_gi",
+        "emissive_hex": "#000000"
+      },
+      "lore_summary": "Chiếc đồng hồ gỗ cổ treo bên cột gian giữa. Dừng đúng khoảnh khắc mái bếp sập đêm 14/7 năm 1997: 03:17.",
+      "story_clue": "Quả lắc đồng bên trong đôi khi khẽ rung ngược nhịp tim của Minh Khang.",
+      "godot_import_notes": "Mesh `clock_pendulum` có pivot ở khớp treo trên cùng để chạy Tween góc ±6 độ."
+    },
+    {
+      "id": "chuong_gio_xuong",
+      "name_vi": "Chuông Gió Ống Đồng Đen",
+      "name_en": "Blackened Bronze Wind Chime",
+      "category": "prop",
+      "zone_id": "zone_kitchen_skylight",
+      "era_year": 1989,
+      "canon_level": "Provisional",
+      "dimensions_m": { "width": 0.18, "height": 0.56, "depth": 0.18 },
+      "pbr_specs": {
+        "primary_material": "dong_gi",
+        "metalness": 0.85,
+        "roughness": 0.52,
+        "secondary_material": "giay_do",
+        "emissive_hex": "#000000"
+      },
+      "lore_summary": "Năm ống đồng treo ở mép Giếng Trời để nghe hướng gió. Ngay cả khi trời lặng gió, tiếng leng keng vẫn vang lên từng hồi rời.",
+      "story_clue": "Gắn lá giấy dó nhỏ có viết tên khai sinh của Bé An ở mặt dưới.",
+      "godot_import_notes": "Pivot tại móc treo đỉnh `(0, 0.56, 0)` để lắc vật lý khi mưa mạnh."
+    },
+    {
+      "id": "lu_nuoc_gieng_troi",
+      "name_vi": "Chum Sành Mưa Giếng Trời",
+      "name_en": "Glazed Terracotta Rain Jar",
+      "category": "prop",
+      "zone_id": "zone_kitchen_skylight",
+      "era_year": 1969,
+      "canon_level": "Established",
+      "dimensions_m": { "width": 0.52, "height": 0.68, "depth": 0.52 },
+      "pbr_specs": {
+        "primary_material": "gach_tau",
+        "metalness": 0.05,
+        "roughness": 0.36,
+        "secondary_material": "nuoc_mua_den",
+        "emissive_hex": "#000000"
+      },
+      "lore_summary": "Chum sành hứng nước mưa sát bếp củi. Mặt nước đen thẫm tĩnh lặng in bóng ngói âm dương và ánh nhang đỏ từ gian giữa.",
+      "story_clue": "Dưới đáy chum là một chiếc chốt sắt đã rỉ nâu rơi xuống năm 1997.",
+      "godot_import_notes": "Dùng Shader nước tĩnh có ripple rings nhẹ trong Godot 4 tại mesh `water_surface`."
+    },
+    {
+      "id": "dai_radio_den_pin",
+      "name_vi": "Đèn Pin Vỏ Sắt Cũ",
+      "name_en": "1990s Corroded Tin Flashlight",
+      "category": "lighting",
+      "zone_id": "zone_veranda",
+      "era_year": 1993,
+      "canon_level": "Established",
+      "dimensions_m": { "width": 0.08, "height": 0.08, "depth": 0.24 },
+      "pbr_specs": {
+        "primary_material": "sat_ri",
+        "metalness": 0.68,
+        "roughness": 0.62,
+        "secondary_material": "kinh_pha_vang",
+        "emissive_hex": "#F5DEB3"
+      },
+      "lore_summary": "Chiếc đèn pin sắt chạy 2 cục pin con ó, nguồn sáng đáng tin cậy nhất của Minh Khang khi băng qua các gian tối.",
+      "story_clue": "Chóa phản xạ hơi lệch góc tạo quầng sáng hình khuyên ấm, đủ soi thấy bụi tro lơ lửng.",
+      "godot_import_notes": "Gắn `SpotLight3D` góc `26 deg`, `shadow_enabled = true` tại vị trí mặt kính trước đèn."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# Dependencies & build output
+studio-app/node_modules/
+studio-app/dist/
+node_modules/
+dist/
+
+# Logs & OS noise
+*.log
+.DS_Store
+Thumbs.db
+*.local
+
+# IDE
+.vscode/
+.idea/

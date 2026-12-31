@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+  <defs>
+    <pattern id="gridMinor" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1F2937" stroke-width="0.6" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="gridMajor" width="120" height="120" patternUnits="userSpaceOnUse">
+      <rect width="120" height="120" fill="url(#gridMinor)"/>
+      <path d="M 120 0 L 0 0 0 120" fill="none" stroke="#374151" stroke-width="1" stroke-opacity="0.65"/>
+    </pattern>
+    <radialGradient id="altarGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#DC2626" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#DC2626" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wellGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5D7A99" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#5D7A99" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrowDim" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+      <path d="M0,1 L6,3 L0,5 Z" fill="#9CA3AF"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="760" fill="#09090B"/>
+  <rect x="28" y="28" width="1144" height="704" fill="url(#gridMajor)" stroke="#27272A" stroke-width="1.5"/>
+
+  <!-- Header Block -->
+  <text x="58" y="72" fill="#E7E2D8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="18" font-weight="700" letter-spacing="2.4">MẶT BẰNG KIẾN TRÚC — HỒN ĐOẠN KHÓI TÀN</text>
+  <text x="58" y="96" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" letter-spacing="1.4">NHÀ GỖ BA GIAN HAI CHÁI (THẬP NIÊN 1990) · TỶ LỆ 1:1 METRIC (Y-UP / GODOT 4) · 14.0m × 10.0m</text>
+  <line x1="58" y1="112" x2="1142" y2="112" stroke="#3F3F46" stroke-width="1"/>
+
+  <!-- Coordinate Transform: House X [-7..7] -> [180..1020] (60 px/m), Z [-5..5.8] -> [150..690] (50 px/m) -->
+  <!-- Wait let's use uniform 50 px/m: X [-7..7] => 14*50 = 700px wide, start X=200 (center=550). Z [-5..6] => 11*50 = 550px, start Z=140 -->
+  <!-- Uniform scale: 50 px = 1.0 m! -->
+
+  <!-- Outer Courtyard Zone (Z: 3.55..5.8 -> y: 567.5..680, X: -7.0..7.0 -> x: 200..900) -->
+  <rect x="200" y="567.5" width="700" height="112.5" fill="#18181B" stroke="#3F3F46" stroke-dasharray="6 4" stroke-width="1.2"/>
+  <text x="550" y="646" text-anchor="middle" fill="#71717A" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1.8">SÂN GẠCH TÀU ƯỚT MƯA (Y = 0.00m)</text>
+
+  <!-- Veranda (Z: 2.0..3.55 -> y: 490..567.5, X: -6.6..6.6 -> x: 220..880) -->
+  <rect x="220" y="490" width="660" height="77.5" fill="#211A16" stroke="#A8A29E" stroke-width="1.5"/>
+  <text x="550" y="538" text-anchor="middle" fill="#D6D3D1" font-family="ui-monospace, monospace" font-size="11.5" letter-spacing="1.6">1. HIÊN TRƯỚC (Z: +2.0 .. +3.55m)</text>
+
+  <!-- Front Steps -->
+  <rect x="500" y="567.5" width="100" height="18" fill="#27272A" stroke="#71717A" stroke-width="1"/>
+  <line x1="500" y1="576.5" x2="600" y2="576.5" stroke="#52525B" stroke-width="1"/>
+
+  <!-- 4 Veranda Lim Columns (Z=3.35 -> y=557.5, X=-5.6,-2.1,+2.1,+5.6) -->
+  <circle cx="270" cy="557.5" r="7" fill="#5A3224" stroke="#E7E2D8" stroke-width="1.2"/>
+  <circle cx="445" cy="557.5" r="7" fill="#5A3224" stroke="#E7E2D8" stroke-width="1.2"/>
+  <circle cx="655" cy="557.5" r="7" fill="#5A3224" stroke="#E7E2D8" stroke-width="1.2"/>
+  <circle cx="830" cy="557.5" r="7" fill="#5A3224" stroke="#E7E2D8" stroke-width="1.2"/>
+
+  <!-- Zone 5: Kitchen & Skylight Well (Z: -5.0..-1.8 -> y: 140..300, X: -6.6..6.6 -> x: 220..880) -->
+  <rect x="220" y="140" width="660" height="160" fill="#171619" stroke="#E7E2D8" stroke-width="2.5"/>
+  <!-- Skylight Open Well (X: -1.6..1.6 -> x: 470..630, Z: -4.2..-2.5 -> y: 180..265) -->
+  <rect x="470" y="180" width="160" height="85" fill="#0E1722" stroke="#5D7A99" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <ellipse cx="550" cy="222.5" rx="95" ry="52" fill="url(#wellGlow)"/>
+  <line x1="470" y1="180" x2="630" y2="265" stroke="#5D7A99" stroke-opacity="0.35" stroke-width="1"/>
+  <line x1="630" y1="180" x2="470" y2="265" stroke="#5D7A99" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="550" y="218" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">GIẾNG TRỜI MỞ</text>
+  <text x="550" y="233" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="9">Mưa &amp; Ánh trăng</text>
+  <text x="345" y="172" text-anchor="middle" fill="#E7E2D8" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1.2">5. BẾP CỦI SAU NHÀ</text>
+
+  <!-- Brick Stove (-5.2, -3.6 -> x=290, y=210) -->
+  <rect x="242" y="178" width="84" height="58" fill="#3F1E18" stroke="#D97706" stroke-width="1.2"/>
+  <circle cx="284" cy="207" r="14" fill="#18181B" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="284" y="252" text-anchor="middle" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="9">Bếp gạch + nồi đất</text>
+
+  <!-- Rain Jar (+2.05, -3.25 -> x=652.5, y=227.5) -->
+  <circle cx="652.5" cy="227.5" r="13" fill="#4B2E22" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="652.5" y="253" text-anchor="middle" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="8.5">Chum sành</text>
+
+  <!-- Dining Table (+4.45, -3.45 -> x=772.5, y=217.5) -->
+  <rect x="735" y="190" width="75" height="55" fill="#2C1D15" stroke="#A8A29E" stroke-width="1.2"/>
+  <circle cx="772.5" cy="217.5" r="7" fill="#E7E2D8" fill-opacity="0.85"/>
+  <text x="772.5" y="262" text-anchor="middle" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="9">Bàn ăn + Bát cơm cúng</text>
+
+  <!-- Zone 3: Left Wing Bedroom (X: -6.6..-2.6 -> x: 220..420, Z: -1.8..2.0 -> y: 300..490) -->
+  <rect x="220" y="300" width="200" height="190" fill="#1A1514" stroke="#E7E2D8" stroke-width="2.5"/>
+  <text x="320" y="324" text-anchor="middle" fill="#E7E2D8" font-family="ui-monospace, monospace" font-size="11">3. CHÁI TRÁI</text>
+  <text x="320" y="339" text-anchor="middle" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="9">Buồng Bà Tư &amp; Bé An</text>
+  <!-- Bed (-5.35, -0.5 -> x=282.5, y=365) -->
+  <rect x="234" y="322" width="90" height="78" fill="#2C1D15" stroke="#D6D3D1" stroke-width="1.1"/>
+  <text x="279" y="365" text-anchor="middle" fill="#D6D3D1" font-family="ui-monospace, monospace" font-size="8.5">Giường gỗ</text>
+  <!-- Bedside lamp stool -->
+  <rect x="342" y="324" width="32" height="32" fill="#292524" stroke="#D97706" stroke-width="1.1"/>
+  <!-- Wardrobe -->
+  <rect x="232" y="425" width="38" height="54" fill="#2C1D15" stroke="#A8A29E" stroke-width="1.1"/>
+  <text x="282" y="458" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="8.5">Tủ áo hé</text>
+  <!-- Study desk -->
+  <rect x="355" y="432" width="52" height="40" fill="#2C1D15" stroke="#71717A" stroke-width="1"/>
+
+  <!-- Zone 2: Central Ancestral Altar Hall (X: -2.6..2.6 -> x: 420..680, Z: -1.8..2.0 -> y: 300..490) -->
+  <rect x="420" y="300" width="260" height="190" fill="#1F1312" stroke="#E7E2D8" stroke-width="2.5"/>
+  <ellipse cx="550" cy="340" rx="115" ry="70" fill="url(#altarGlow)"/>
+  <text x="550" y="405" text-anchor="middle" fill="#E7E2D8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" letter-spacing="1.2">2. GIAN GIỮA</text>
+  <text x="550" y="421" text-anchor="middle" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="9">Bàn Thờ Tổ Tiên · Đèn tuýp 1.2m</text>
+  <!-- Altar (-1.1..1.1 -> x: 495..605, Z: -1.65..-0.95 -> y: 307.5..342.5) -->
+  <rect x="495" y="308" width="110" height="36" fill="#4B1111" stroke="#DC2626" stroke-width="1.5"/>
+  <circle cx="550" cy="326" r="8" fill="#B45309" stroke="#FDE68A" stroke-width="1"/>
+  <text x="550" y="360" text-anchor="middle" fill="#FCA5A5" font-family="ui-monospace, monospace" font-size="9">Án gian + Bát hương + Di ảnh</text>
+  <!-- Tea Bench (0, 0.65 -> y=422.5) -->
+  <rect x="496" y="434" width="108" height="28" fill="#2C1D15" stroke="#A8A29E" stroke-width="1.1"/>
+  <text x="550" y="452" text-anchor="middle" fill="#A8A29E" font-family="ui-monospace, monospace" font-size="8.5">Tràng kỷ gỗ lim</text>
+
+  <!-- Zone 4: Right Wing Mirror Hallway (X: 2.6..6.6 -> x: 680..880, Z: -1.8..2.0 -> y: 300..490) -->
+  <rect x="680" y="300" width="200" height="190" fill="#15171A" stroke="#E7E2D8" stroke-width="2.5"/>
+  <text x="780" y="324" text-anchor="middle" fill="#E7E2D8" font-family="ui-monospace, monospace" font-size="11">4. CHÁI PHẢI</text>
+  <text x="780" y="339" text-anchor="middle" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="9">Hành Lang Gương &amp; Kho</text>
+  <!-- Archive Cabinet -->
+  <rect x="832" y="335" width="38" height="72" fill="#2C1D15" stroke="#A8A29E" stroke-width="1.1"/>
+  <!-- Ba Gua Mirror wall indicator -->
+  <line x1="790" y1="305" x2="830" y2="305" stroke="#93C5FD" stroke-width="4"/>
+  <!-- CRT TV -->
+  <rect x="752" y="438" width="42" height="32" fill="#27272A" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="773" y="481" text-anchor="middle" fill="#FCA5A5" font-family="ui-monospace, monospace" font-size="8.5">CRT 1990s</text>
+  <!-- Iron Chest -->
+  <rect x="830" y="432" width="38" height="36" fill="#1F2937" stroke="#9CA3AF" stroke-width="1.1"/>
+
+  <!-- Doorway Openings (Clear Gaps) -->
+  <!-- Front double door cua buc ban (X: -0.9..0.9 -> x: 505..595, y=490) -->
+  <line x1="505" y1="490" x2="595" y2="490" stroke="#09090B" stroke-width="6"/>
+  <line x1="505" y1="490" x2="532" y2="472" stroke="#D97706" stroke-width="2"/>
+  <line x1="595" y1="490" x2="568" y2="472" stroke="#D97706" stroke-width="2"/>
+  <!-- Left & Right interior doors (Z: 0.15..1.25 -> y: 397.5..452.5) -->
+  <line x1="420" y1="398" x2="420" y2="452" stroke="#09090B" stroke-width="6"/>
+  <line x1="680" y1="398" x2="680" y2="452" stroke="#09090B" stroke-width="6"/>
+  <!-- Rear twin archways flanking altar (X: -2.2..-1.15 -> x: 440..492.5, X: 1.15..2.2 -> x: 607.5..660, y=300) -->
+  <line x1="440" y1="300" x2="492" y2="300" stroke="#09090B" stroke-width="6"/>
+  <line x1="608" y1="300" x2="660" y2="300" stroke="#09090B" stroke-width="6"/>
+
+  <!-- Rain Glass Windows -->
+  <line x1="305" y1="490" x2="365" y2="490" stroke="#60A5FA" stroke-width="4.5"/>
+  <line x1="735" y1="490" x2="795" y2="490" stroke="#60A5FA" stroke-width="4.5"/>
+
+  <!-- 10 Lore Hotspot Markers -->
+  <g font-family="ui-monospace, monospace" font-size="9" font-weight="700" text-anchor="middle">
+    <circle cx="550" cy="502" r="9.5" fill="#DC2626" stroke="#E7E2D8" stroke-width="1.2"/><text x="550" y="505.5" fill="#FFFFFF">01</text>
+    <circle cx="550" cy="334" r="9.5" fill="#DC2626" stroke="#E7E2D8" stroke-width="1.2"/><text x="550" y="337.5" fill="#FFFFFF">02</text>
+    <circle cx="550" cy="311" r="9.5" fill="#991B1B" stroke="#E7E2D8" stroke-width="1.2"/><text x="550" y="314.5" fill="#FFFFFF">03</text>
+    <circle cx="670" cy="405" r="9.5" fill="#DC2626" stroke="#E7E2D8" stroke-width="1.2"/><text x="670" y="408.5" fill="#FFFFFF">04</text>
+    <circle cx="328" cy="398" r="9.5" fill="#DC2626" stroke="#E7E2D8" stroke-width="1.2"/><text x="328" y="401.5" fill="#FFFFFF">05</text>
+    <circle cx="262" cy="450" r="9.5" fill="#DC2626" stroke="#E7E2D8" stroke-width="1.2"/><text x="262" y="453.5" fill="#FFFFFF">06</text>
+    <circle cx="730" cy="328" r="9.5" fill="#DC2626" stroke="#E7E2D8" stroke-width="1.2"/><text x="730" y="331.5" fill="#FFFFFF">07</text>
+    <circle cx="773" cy="457" r="9.5" fill="#DC2626" stroke="#E7E2D8" stroke-width="1.2"/><text x="773" y="460.5" fill="#FFFFFF">08</text>
+    <circle cx="295" cy="212" r="9.5" fill="#DC2626" stroke="#E7E2D8" stroke-width="1.2"/><text x="295" y="215.5" fill="#FFFFFF">09</text>
+    <circle cx="772" cy="218" r="9.5" fill="#DC2626" stroke="#E7E2D8" stroke-width="1.2"/><text x="772" y="221.5" fill="#FFFFFF">10</text>
+  </g>
+
+  <!-- Dimension lines -->
+  <line x1="220" y1="704" x2="880" y2="704" stroke="#71717A" stroke-width="1" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)"/>
+  <text x="550" y="720" text-anchor="middle" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="11">13.20 m (lòng nhà) / 14.00 m (tính cả mái hiên)</text>
+
+  <line x1="168" y1="140" x2="168" y2="567.5" stroke="#71717A" stroke-width="1" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)"/>
+  <text x="152" y="354" text-anchor="middle" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="11" transform="rotate(-90 152 354)">8.55 m (Hiên → Bếp sau)</text>
+
+  <!-- Legend Sidebar -->
+  <rect x="928" y="140" width="214" height="540" fill="#101014" stroke="#27272A" stroke-width="1.2"/>
+  <text x="946" y="170" fill="#E7E2D8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4">CHÚ GIẢI 10 HOTSPOTS</text>
+  <line x1="946" y1="180" x2="1124" y2="180" stroke="#27272A" stroke-width="1"/>
+  <g font-family="ui-monospace, monospace" font-size="10.2" fill="#D4D4D8">
+    <text x="946" y="206"><tspan fill="#DC2626" font-weight="700">01</tspan>  Cửa bức bàn hé mở</text>
+    <text x="946" y="232"><tspan fill="#DC2626" font-weight="700">02</tspan>  Bát hương đồng cổ</text>
+    <text x="946" y="258"><tspan fill="#DC2626" font-weight="700">03</tspan>  Di ảnh Bà Tư rách</text>
+    <text x="946" y="284"><tspan fill="#DC2626" font-weight="700">04</tspan>  Đồng hồ dừng 03:17</text>
+    <text x="946" y="310"><tspan fill="#DC2626" font-weight="700">05</tspan>  Búp bê vải Bé An</text>
+    <text x="946" y="336"><tspan fill="#DC2626" font-weight="700">06</tspan>  Tủ áo gỗ 2 cánh</text>
+    <text x="946" y="362"><tspan fill="#DC2626" font-weight="700">07</tspan>  Băng cassette 1997</text>
+    <text x="946" y="388"><tspan fill="#DC2626" font-weight="700">08</tspan>  Tivi CRT &amp; Rương sắt</text>
+    <text x="946" y="414"><tspan fill="#DC2626" font-weight="700">09</tspan>  Bếp củi cháy sém</text>
+    <text x="946" y="440"><tspan fill="#DC2626" font-weight="700">10</tspan>  Bát cơm cắm đũa đứng</text>
+  </g>
+
+  <line x1="946" y1="468" x2="1124" y2="468" stroke="#27272A" stroke-width="1"/>
+  <text x="946" y="492" fill="#E7E2D8" font-family="ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1.2">KÝ HIỆU VẬT LIỆU</text>
+  <rect x="946" y="510" width="16" height="10" fill="#5A3224" stroke="#E7E2D8" stroke-width="1"/>
+  <text x="970" y="519" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="10">Cột gỗ lim (Ø 0.28m)</text>
+  <line x1="946" y1="540" x2="962" y2="540" stroke="#60A5FA" stroke-width="4"/>
+  <text x="970" y="544" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="10">Kính mưa (RainShader)</text>
+  <rect x="946" y="558" width="16" height="10" fill="#4B1111" stroke="#DC2626" stroke-width="1"/>
+  <text x="970" y="567" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="10">Án gian / Điểm âm</text>
+  <rect x="946" y="582" width="16" height="10" fill="#0E1722" stroke="#5D7A99" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="970" y="591" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="10">Giếng trời mở mưa</text>
+
+  <!-- Compass North -->
+  <g transform="translate(1035, 642)">
+    <circle cx="0" cy="0" r="22" fill="none" stroke="#52525B" stroke-width="1"/>
+    <path d="M 0 -17 L 5 4 L 0 0 L -5 4 Z" fill="#DC2626"/>
+    <text x="0" y="-25" text-anchor="middle" fill="#E7E2D8" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">BẮC (-Z)</text>
+  </g>
+</svg>
