@@ -2,9 +2,9 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
 
-// Base path resolves cleanly for GitHub Pages (/hondoankhoitan/), local dev (/), and relative preview builds.
+// Base path matches the exact GitHub repository name (/hondoankhoitan/) for GitHub Pages deployment.
 export default defineConfig({
-  base: process.env.VITE_BASE_PATH || './',
+  base: process.env.VITE_BASE_PATH || '/hondoankhoitan/',
   publicDir: '../public',
   plugins: [react()],
   resolve: {
